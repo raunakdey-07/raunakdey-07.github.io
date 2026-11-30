@@ -35,7 +35,12 @@ for (const [label, re] of [
 ]) check(`${label} is in <head>`, re.test(head));
 check("JSON-LD parses", (() => {
   const m = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
-  try { return m && JSON.parse(m[1])["@type"] === "Person"; } catch { return false; }
+  try {
+    const graph = JSON.parse(m[1])["@graph"] || [];
+    const site = graph.find((n) => n["@type"] === "WebSite");
+    const person = graph.find((n) => n["@type"] === "Person");
+    return Boolean(site && site.name === "Raunak Dey" && site.url && person && person.name === "Raunak Dey");
+  } catch { return false; }
 })());
 
 // Ids and in-page references
