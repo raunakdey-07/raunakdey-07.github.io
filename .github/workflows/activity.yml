@@ -48,12 +48,25 @@ jobs:
           KAGGLE_KEY: ${{ secrets.KAGGLE_API }}
           KAGGLE_FULL: ${{ inputs.full && '1' || '0' }}
 
-      - name: Commit if the data changed
+      # Rewrites the version shown next to each package on the page when PyPI has a newer release.
+      - name: Sync package versions from PyPI
+        run: python scripts/sync_versions.py
+
+      - name: Commit whatever changed
         run: |
-          git diff --quiet -- assets/activity.json && exit 0
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/activity.json
-          git commit -m "chore: refresh activity data"
+          committed=0
+          if ! git diff --quiet -- assets/activity.json; then
+            git add assets/activity.json
+            git commit -m "chore: refresh activity data"
+            committed=1
+          fi
+          if ! git diff --quiet -- index.html; then
+            git add index.html
+            git commit -m "chore: sync package versions from PyPI"
+            committed=1
+          fi
+          [ "$committed" = 1 ] || exit 0
           git pull --rebase origin main
           git push

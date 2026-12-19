@@ -53,6 +53,11 @@ check("every #reference has a target", missingRefs.length === 0, missingRefs.joi
 for (const id of ["cal", "cal-scroll", "readout", "asof", "f-days", "f-streak", "f-both", "copy", "copy-l", "email"])
   check(`script target #${id} exists`, ids.includes(id));
 
+// Package versions that scripts/sync_versions.py keeps in step with PyPI
+const pypi = [...html.matchAll(/<span data-pypi="([\w.-]+)">([^<]*)<\/span>/g)];
+check("a PyPI version is marked for syncing", pypi.length > 0);
+for (const [, pkg, text] of pypi) check(`data-pypi="${pkg}" holds a version like v1.2.3`, /^v\d+(\.\d+)+\S*$/.test(text), text);
+
 // Local files
 const local = [...html.matchAll(/\s(?:href|src)="([^"]+)"/g)].map((m) => m[1])
   .filter((u) => !/^(https?:|mailto:|#|data:)/.test(u));
