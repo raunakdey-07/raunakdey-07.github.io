@@ -78,7 +78,7 @@
       const s = stats(src);
       $("#f-days").textContent = s.days;
       $("#f-streak").textContent = s.best;
-      $("#f-both").textContent = src === "both" ? s.both : "–";
+      $("#f-both").textContent = s.both;
     }
     paint("both");
 
@@ -92,18 +92,21 @@
     const updated = [data.updated && data.updated.github, data.updated && data.updated.kaggle].filter(Boolean).sort().pop();
     if (updated) $("#asof").textContent = "Updated " + fmt(new Date(updated + "T00:00:00Z"), { day: "numeric", month: "short", year: "numeric" });
 
-    // Hover with a mouse to inspect; tap or click to pin a day.
+    // Hover with a mouse to inspect; tap, click or use the arrow keys to pin a day.
     let active = null, pinned = false;
     const readout = $("#readout");
+    const PROMPT = readout.textContent;
     const inspect = (e) => {
       const c = e.target.closest("g.cell");
-      if (!c) return;
+      if (c) show(c, e.type === "pointerdown");
+    };
+    const show = (c, pin) => {
       const i = +c.dataset.i;
-      pinned = e.type === "pointerdown";
+      pinned = pin;
       if (active) active.classList.remove("on");
       active = c;
       c.classList.add("on");
-      readout.textContent = `${fmt(day(i), { day: "numeric", month: "short", year: "numeric" })} · GitHub ${LEVEL_NAMES[g[i]]} · Kaggle ${LEVEL_NAMES[k[i]]}`;
+      readout.textContent = `${fmt(day(i), { day: "numeric", month: "short" })} · GitHub ${LEVEL_NAMES[g[i]]} · Kaggle ${LEVEL_NAMES[k[i]]}`;
     };
     cal.addEventListener("pointermove", (e) => { if (e.pointerType === "mouse") inspect(e); });
     cal.addEventListener("pointerdown", inspect);
@@ -111,11 +114,26 @@
       if (pinned || !active) return;
       active.classList.remove("on");
       active = null;
-      readout.textContent = "Hover or tap a day";
+      readout.textContent = PROMPT;
     });
 
     // Show the latest weeks first on narrow screens, and fade the left edge once scrolled.
     const sc = $("#cal-scroll");
+
+    // Arrow keys walk the calendar: up and down by day, left and right by week.
+    const STEP = { ArrowUp: -1, ArrowDown: 1, ArrowLeft: -7, ArrowRight: 7 };
+    const groups = cal.querySelectorAll("g.cell");
+    sc.addEventListener("keydown", (e) => {
+      if (!(e.key in STEP) || e.altKey || e.ctrlKey || e.metaKey) return;
+      e.preventDefault();
+      const i = active ? +active.dataset.i + STEP[e.key] : n - 1;
+      if (i < 0 || i >= n) return;
+      show(groups[i], true);
+      const a = groups[i].getBoundingClientRect(), b = sc.getBoundingClientRect();
+      if (a.left < b.left + 48) sc.scrollLeft -= b.left + 48 - a.left;
+      else if (a.right > b.right) sc.scrollLeft += a.right - b.right;
+    });
+
     sc.scrollLeft = sc.scrollWidth;
     const fade = () => sc.classList.toggle("faded", sc.scrollLeft > 8);
     sc.addEventListener("scroll", fade, { passive: true });
@@ -126,6 +144,8 @@
     .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
     .then(drawCalendar)
     .catch(() => { $("#readout").textContent = "Activity data is unavailable right now."; });
+
+  $("#year").textContent = new Date().getFullYear();
 
   $("#copy").addEventListener("click", () => {
     const label = $("#copy-l");
