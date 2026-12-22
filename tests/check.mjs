@@ -58,6 +58,14 @@ const pypi = [...html.matchAll(/<span data-pypi="([\w.-]+)">([^<]*)<\/span>/g)];
 check("a PyPI version is marked for syncing", pypi.length > 0);
 for (const [, pkg, text] of pypi) check(`data-pypi="${pkg}" holds a version like v1.2.3`, /^v\d+(\.\d+)+\S*$/.test(text), text);
 
+// Medal dots are decoration; the words beside them are what gets read
+for (const [, dots, words] of html.matchAll(/<div class="medals">([\s\S]*?)<span class="meta">([^<]*)<\/span>/g)) {
+  const drawn = [["gold", "g"], ["silver", "s"], ["bronze", "b"]]
+    .map(([name, c]) => [name, dots.split(`class="m ${c}"`).length - 1]).filter(([, n]) => n)
+    .map(([name, n]) => `${n} ${name}`).join(", ");
+  check(`medal dots match "${words}"`, drawn === words, drawn);
+}
+
 // Local files
 const local = [...html.matchAll(/\s(?:href|src)="([^"]+)"/g)].map((m) => m[1])
   .filter((u) => !/^(https?:|mailto:|#|data:)/.test(u));
@@ -80,6 +88,17 @@ const used = [...new Set([...css.matchAll(/var\((--[\w-]+)/g), ...html.matchAll(
 const inline = new Set([...html.matchAll(/style="[^"]*?(--[\w-]+)\s*:/g)].map((m) => m[1]));
 const undefinedVars = used.filter((v) => !defined.has(v) && !inline.has(v));
 check("every CSS variable used is defined", undefinedVars.length === 0, undefinedVars.join(", "));
+
+// Quiet text has to stay readable: WCAG AA asks for 4.5:1 at this size
+const lum = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255)
+  .map((v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4))
+  .reduce((sum, v, i) => sum + v * [0.2126, 0.7152, 0.0722][i], 0);
+const tokens = (name) => [...css.matchAll(new RegExp(`--${name}:(#[0-9A-Fa-f]{6})`, "g"))].map((m) => m[1]);
+["light", "dark"].forEach((theme, i) => {
+  const [a, b] = [lum(tokens("ink-3")[i]), lum(tokens("paper")[i])].sort((x, y) => y - x);
+  const ratio = (a + 0.05) / (b + 0.05);
+  check(`meta text has 4.5:1 contrast in the ${theme} theme`, ratio >= 4.5, ratio.toFixed(2));
+});
 
 // JavaScript
 check("js/main.js parses", (() => { try { new vm.Script(js, { filename: "js/main.js" }); return true; } catch (e) { console.log(e.message); return false; } })());

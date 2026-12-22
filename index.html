@@ -103,13 +103,13 @@
   <section id="activity" aria-labelledby="h-act">
     <div class="side">
       <h2 class="label meta" id="h-act"><svg class="ico"><use href="#i-grid"/></svg>Activity</h2>
-      <p class="meta" id="asof"></p>
+      <p class="meta" id="asof">&nbsp;</p>
     </div>
     <div class="act">
     <div class="act-top">
       <div class="figures" aria-live="polite">
         <div><div class="figure" id="f-days">–</div><div class="meta">active days</div></div>
-        <div><div class="figure" id="f-streak">–</div><div class="meta">longest streak, days</div></div>
+        <div><div class="figure" id="f-streak">–</div><div class="meta">longest streak</div></div>
         <div><div class="figure" id="f-both">–</div><div class="meta">days with both</div></div>
       </div>
       <div class="src" role="group" aria-label="Activity source">
@@ -118,12 +118,12 @@
         <button type="button" id="src-kg" data-src="kg" aria-pressed="false">Kaggle</button>
       </div>
     </div>
-    <div class="cal-scroll" id="cal-scroll">
-      <svg id="cal" role="img" aria-labelledby="cal-d"><desc id="cal-d">Daily GitHub and Kaggle activity over the last 12 months.</desc></svg>
+    <div class="cal-scroll" id="cal-scroll" tabindex="0" role="group" aria-label="Activity calendar. Use the arrow keys to read each day.">
+      <svg id="cal" viewBox="0 0 821 121" role="img" aria-labelledby="cal-d"><desc id="cal-d">Daily GitHub and Kaggle activity over the last 12 months.</desc></svg>
     </div>
     <div class="cal-note meta">
       <div class="legend"><span>GitHub <span class="sw"><i class="key" style="background:color-mix(in srgb,var(--gh) 30%,var(--cell))"></i><i class="key" style="background:color-mix(in srgb,var(--gh) 52%,var(--cell))"></i><i class="key" style="background:color-mix(in srgb,var(--gh) 76%,var(--cell))"></i><i class="key" style="background:color-mix(in srgb,var(--gh) 100%,var(--cell))"></i></span></span><span>Kaggle <span class="sw"><i class="dot" style="--d:4px"></i><i class="dot" style="--d:6px"></i><i class="dot" style="--d:8px"></i><i class="dot" style="--d:9px"></i></span></span><span>less → more</span></div>
-      <span id="readout">Hover or tap a day</span>
+      <span id="readout" aria-live="polite">Pick a day</span>
     </div>
     </div>
   </section>
@@ -139,18 +139,18 @@
         </div>
         <div class="aside">
           <div class="stack meta"><span>Python</span><span>PostgreSQL</span><span>pgvector</span><span>ONNX Runtime</span><span>FastAPI</span><span>MCP</span></div>
-          <div class="links meta"><a href="https://verilore.vercel.app/" target="_blank" rel="noopener noreferrer">Website <svg class="ico"><use href="#i-out"/></svg></a><a href="https://github.com/raunakdey-07/verilore" target="_blank" rel="noopener noreferrer">Source <svg class="ico"><use href="#i-out"/></svg></a></div>
+          <div class="links meta"><a href="https://verilore.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Verilore website">Website <svg class="ico"><use href="#i-out"/></svg></a><a href="https://github.com/raunakdey-07/verilore" target="_blank" rel="noopener noreferrer" aria-label="Verilore source">Source <svg class="ico"><use href="#i-out"/></svg></a></div>
         </div>
       </article>
       <article class="e">
         <div class="body">
           <p class="meta when">May 2025 – now</p>
           <h3>Fin-alysis</h3>
-          <p class="prose">Research platform for every stock on NSE's main board, 2,600+ and synced weekly: fundamentals, momentum and news sentiment, with pipelines that fall back between sources when one fails.</p>
+          <p class="prose">Research platform for every stock on NSE’s main board, 2,600+ and synced weekly: fundamentals, momentum and news sentiment, with pipelines that fall back between sources when one fails.</p>
         </div>
         <div class="aside">
           <div class="stack meta"><span>Next.js</span><span>TypeScript</span><span>Kubernetes</span><span>Terraform</span><span>Prometheus</span></div>
-          <div class="links meta"><a href="https://fin-alysis.vercel.app/" target="_blank" rel="noopener noreferrer">Live <svg class="ico"><use href="#i-out"/></svg></a><a href="https://github.com/raunakdey-07/fin-alysis" target="_blank" rel="noopener noreferrer">Source <svg class="ico"><use href="#i-out"/></svg></a></div>
+          <div class="links meta"><a href="https://fin-alysis.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Fin-alysis live">Live <svg class="ico"><use href="#i-out"/></svg></a><a href="https://github.com/raunakdey-07/fin-alysis" target="_blank" rel="noopener noreferrer" aria-label="Fin-alysis source">Source <svg class="ico"><use href="#i-out"/></svg></a></div>
         </div>
       </article>
       <article class="e">
@@ -161,7 +161,7 @@
         </div>
         <div class="aside">
           <div class="stack meta"><span>React</span><span>TypeScript</span><span>Vite</span><span>Playwright</span><span>Zod</span></div>
-          <div class="links meta"><a href="https://cv-embed.vercel.app/" target="_blank" rel="noopener noreferrer">Live <svg class="ico"><use href="#i-out"/></svg></a><a href="https://github.com/raunakdey-07/cv-embed" target="_blank" rel="noopener noreferrer">Source <svg class="ico"><use href="#i-out"/></svg></a></div>
+          <div class="links meta"><a href="https://cv-embed.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="CV-Embed live">Live <svg class="ico"><use href="#i-out"/></svg></a><a href="https://github.com/raunakdey-07/cv-embed" target="_blank" rel="noopener noreferrer" aria-label="CV-Embed source">Source <svg class="ico"><use href="#i-out"/></svg></a></div>
         </div>
       </article>
     </div>
@@ -173,11 +173,10 @@
       <article class="e">
         <div class="body">
           <p class="meta when">Aug 2025 – now</p>
-          <h3>Kaggle</h3>
-          <div class="medals" aria-label="3 gold, 8 silver and 8 bronze medals across 20+ competitions">
-          <span class="tally"><i class="m g"></i><i class="m g"></i><i class="m g"></i></span>
-          <span class="tally"><i class="m s"></i><i class="m s"></i><i class="m s"></i><i class="m s"></i><i class="m s"></i><i class="m s"></i><i class="m s"></i><i class="m s"></i></span>
-          <span class="tally"><i class="m b"></i><i class="m b"></i><i class="m b"></i><i class="m b"></i><i class="m b"></i><i class="m b"></i><i class="m b"></i><i class="m b"></i><span class="meta">20+ competitions</span></span>
+          <h3>Kaggle <span class="meta">20+ competitions</span></h3>
+          <div class="medals">
+            <span class="tallies" aria-hidden="true"><span class="tally"><i class="m g"></i><i class="m g"></i><i class="m g"></i></span><span class="tally"><i class="m s"></i><i class="m s"></i><i class="m s"></i><i class="m s"></i><i class="m s"></i><i class="m s"></i><i class="m s"></i><i class="m s"></i><i class="m s"></i></span><span class="tally"><i class="m b"></i><i class="m b"></i><i class="m b"></i><i class="m b"></i><i class="m b"></i><i class="m b"></i><i class="m b"></i><i class="m b"></i></span></span>
+            <span class="meta">3 gold, 9 silver, 8 bronze</span>
           </div>
           <div class="ranks">
           <div class="rank"><p class="prose">Notebooks Master</p><span class="bar" style="--p:.12%"></span><p class="meta">Top 0.1%<span>75 of 60,358</span></p></div>
@@ -194,9 +193,9 @@
         <div class="body">
           <p class="meta when">Mar 2026 – now</p>
           <h3>Project Eris <span class="meta">Shipd.ai</span></h3>
-          <div class="medals" aria-label="2 gold and 2 bronze">
-          <span class="tally"><i class="m g"></i><i class="m g"></i></span>
-          <span class="tally"><i class="m b"></i><i class="m b"></i></span>
+          <div class="medals">
+            <span class="tallies" aria-hidden="true"><span class="tally"><i class="m g"></i><i class="m g"></i></span><span class="tally"><i class="m b"></i><i class="m b"></i></span></span>
+            <span class="meta">2 gold, 2 bronze</span>
           </div>
           <p class="prose">Applied machine learning challenges, scored on hidden test sets.</p>
         </div>
@@ -214,24 +213,24 @@
           <p class="prose">38 alphas in total from 5,720+ simulations on US and Chinese equities, each clearing a Sharpe of at least 1.2 at low turnover. The best held an in-sample Sharpe above 5 through 2017–22 at about 12% turnover. Combined alpha performance 0.82, Power Pool 1.12, and Gold level in the WorldQuant Challenge.</p>
         </div>
         <div class="aside">
-          <div class="links meta"><a href="assets/achievements/worldquant-gold.webp" target="_blank" rel="noopener noreferrer"><svg class="ico"><use href="#i-badge"/></svg>Certificate</a></div>
+          <div class="links meta"><a href="assets/achievements/worldquant-gold.webp" target="_blank" rel="noopener noreferrer" aria-label="WorldQuant certificate"><svg class="ico"><use href="#i-badge"/></svg>Certificate</a></div>
         </div>
       </article>
       <article class="e">
         <div class="body">
           <p class="meta when">Mar – Jun 2024</p>
           <h3>International Quant Championship</h3>
-          <p class="prose">Ranked 165 globally in Stage 1, 5th among IIT Madras teams, and 184 in Stage 2, in a team of two. Ran 2,994 simulations and made 21 submissions in Stage 1, most of the team's work.</p>
+          <p class="prose">Ranked 165 globally in Stage 1, 5th among IIT Madras teams, and 184 in Stage 2, in a team of two. Ran 2,994 simulations and made 21 submissions in Stage 1, most of the team’s work.</p>
         </div>
         <div class="aside">
-          <div class="links meta"><a href="assets/achievements/iqc2024-linkedin.webp" target="_blank" rel="noopener noreferrer"><svg class="ico"><use href="#i-badge"/></svg>Certificate</a></div>
+          <div class="links meta"><a href="assets/achievements/iqc2024-linkedin.webp" target="_blank" rel="noopener noreferrer" aria-label="International Quant Championship certificate"><svg class="ico"><use href="#i-badge"/></svg>Certificate</a></div>
         </div>
       </article>
       <article class="e">
         <div class="body">
           <p class="meta when">Sep 2026 – now</p>
           <h3>AlphaNova signal forecasting</h3>
-          <p class="prose">Biweekly cross-sectional forecasting, scored live on Sharpe, IC and novelty. Best Season 1 rank: 141.</p>
+          <p class="prose">Biweekly cross-sectional forecasting, scored live on Sharpe, IC and novelty. Best Season&nbsp;1 rank:&nbsp;141.</p>
         </div>
       </article>
     </div>
@@ -246,11 +245,11 @@
       </div>
       <div class="e">
         <div class="body"><p class="meta when">January 2025</p><p class="prose">Event Head, Model United Nations, Margazhi</p></div>
-        <div class="aside"><div class="links meta"><a href="assets/achievements/margazhi2025-linkedin.webp" target="_blank" rel="noopener noreferrer"><svg class="ico"><use href="#i-badge"/></svg>Certificate</a></div></div>
+        <div class="aside"><div class="links meta"><a href="assets/achievements/margazhi2025-linkedin.webp" target="_blank" rel="noopener noreferrer" aria-label="Margazhi certificate"><svg class="ico"><use href="#i-badge"/></svg>Certificate</a></div></div>
       </div>
       <div class="e">
         <div class="body"><p class="meta when">Mar 2024 – Aug 2025</p><p class="prose">Deputy Secretary, Diplomacia, the IIT Madras soft skills society</p></div>
-        <div class="aside"><div class="links meta"><a href="assets/achievements/SA%20Contribution.webp" target="_blank" rel="noopener noreferrer"><svg class="ico"><use href="#i-badge"/></svg>Certificate</a></div></div>
+        <div class="aside"><div class="links meta"><a href="assets/achievements/SA%20Contribution.webp" target="_blank" rel="noopener noreferrer" aria-label="Diplomacia certificate"><svg class="ico"><use href="#i-badge"/></svg>Certificate</a></div></div>
       </div>
       <div class="e">
         <div class="body"><p class="meta when">Aug – Dec 2024</p><p class="prose">Marketing volunteer, Student Placement Council, IIT Madras BS</p></div>
@@ -273,11 +272,11 @@
     <h2 class="label meta" id="h-contact"><svg class="ico"><use href="#i-mail"/></svg>Contact</h2>
     <div class="about">
       <a class="title" id="email" href="mailto:raunakdey.07@gmail.com">raunakdey.07@gmail.com</a>
-      <button type="button" class="copy meta" id="copy"><svg class="ico"><use href="#i-copy"/></svg><span id="copy-l">Copy address</span></button>
+      <button type="button" class="copy meta" id="copy"><svg class="ico"><use href="#i-copy"/></svg><span id="copy-l" aria-live="polite">Copy address</span></button>
     </div>
   </section>
 
-  <footer class="meta">© 2026 Raunak Dey. All rights reserved.</footer>
+  <footer class="meta">© <span id="year">2026</span> Raunak Dey. All rights reserved.</footer>
 </main>
 
 <button type="button" class="totop" id="totop" aria-label="Back to top" hidden>
