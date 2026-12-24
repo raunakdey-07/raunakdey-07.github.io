@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Raunak Dey | ML, Data Science and AI Engineering Portfolio</title>
-  <meta name="description" content="Raunak Dey builds Verilore, a memory engine for AI that cites its sources, and competes on Kaggle as a Notebooks Master. Open to ML, data science and AI engineering roles.">
+  <meta name="description" content="Raunak Dey builds Verilore, a memory engine for AI that cites its sources, and Fin-alysis, a stock research site with a fine-tuned language model. Kaggle Notebooks Master. Open to ML, data science and AI engineering roles.">
   <meta name="author" content="Raunak Dey">
   <meta name="robots" content="index, follow">
   <meta name="google-site-verification" content="LJ-tpQGY-3I2OzFJNjLlKrk1Z7D3GqpGALhf3PMjdlI">
@@ -84,11 +84,11 @@
 
 <main class="wrap" id="content">
   <header class="mast">
-    <div class="meta">BS, Data Science<br>IIT Madras, 2027<span class="open">Open to ML,<br class="wide"> Data Science and<br class="wide"> AI engineering roles</span></div>
+    <div class="meta">BS, Data Science<br>IIT Madras, 2027<br>BSc in January 2027<span class="open">Open to ML,<br class="wide"> Data Science and<br class="wide"> AI engineering roles</span></div>
     <div class="pair">
       <div class="body">
         <h1>Raunak Dey</h1>
-        <p class="intro prose">I build <b>Verilore</b>, a memory engine for AI that cites its sources, and I compete on Kaggle, where I am a <b>Notebooks Master</b>.</p>
+        <p class="intro prose">I build <b>Verilore</b>, a memory for AI that keeps outdated and unapproved facts out, and <b>Fin-alysis</b>, a stock research site that reads the news with its own fine-tuned language model. On Kaggle, I am a <b>Notebooks Master</b>.</p>
       </div>
       <nav class="out meta aside" aria-label="Profiles">
         <a href="https://github.com/raunakdey-07" target="_blank" rel="noopener noreferrer"><svg class="ico"><use href="#i-code"/></svg><span>GitHub</span></a>
@@ -135,7 +135,12 @@
         <div class="body">
           <p class="meta when">Aug 2026 – now</p>
           <h3>Verilore <span class="meta"><svg class="ico"><use href="#i-tag"/></svg><span data-pypi="verilore">v0.12.4</span> · PyPI</span></h3>
-          <p class="prose">Gives a model only the current, approved lines a task needs, names the document behind each, and checks the draft against them. In a 500-token brief it keeps 94% of the rules a task needs and leaks none of the lines that must stay out.</p>
+          <p class="prose">Ordinary RAG fetches whatever text looks most similar, so last year’s policy or an unapproved draft can reach the model beside the current one. Verilore tracks which version is in force, hands over only the approved lines, and names the document behind each. Then it checks what the model wrote against them, and says so when nothing is on record.</p>
+          <div class="ranks">
+          <p class="meta">Current answer ranked first, 33 questions on changing documents, my own test</p>
+          <div class="rank"><p class="prose">Ordinary RAG</p><span class="bar" style="--p:69.7%"></span><p class="meta">30%<span>97% old text</span></p></div>
+          <div class="rank"><p class="prose"><b>Verilore</b></p><span class="bar" style="--p:6.1%"></span><p class="meta">94%<span>0% old text</span></p></div>
+          </div>
         </div>
         <div class="aside">
           <div class="stack meta"><span>Python</span><span>PostgreSQL</span><span>pgvector</span><span>ONNX Runtime</span><span>FastAPI</span><span>MCP</span></div>
@@ -146,10 +151,15 @@
         <div class="body">
           <p class="meta when">May 2025 – now</p>
           <h3>Fin-alysis</h3>
-          <p class="prose">Research platform for every stock on NSE’s main board, 2,600+ and synced weekly: fundamentals, momentum and news sentiment, with pipelines that fall back between sources when one fails.</p>
+          <p class="prose">A P/E of 30 says little until you know what is normal for that kind of business. Fin-alysis reads any of 2,600+ NSE-listed companies against its own sector and shows the points behind every score, never a buy or sell call. A 23&nbsp;MB language model, fine-tuned from MiniLM, reads the tone of the news on the site’s own server. Five outside contributors have had code merged.</p>
+          <div class="ranks">
+          <p class="meta">Tone read correctly, 2,450 headlines labelled by people</p>
+          <div class="rank"><p class="prose">Word list it replaced</p><span class="bar" style="--p:42%"></span><p class="meta">58%<span>macro F1 0.57</span></p></div>
+          <div class="rank"><p class="prose"><b>Fine-tuned model</b></p><span class="bar" style="--p:18%"></span><p class="meta">82%<span>macro F1 0.82</span></p></div>
+          </div>
         </div>
         <div class="aside">
-          <div class="stack meta"><span>Next.js</span><span>TypeScript</span><span>Kubernetes</span><span>Terraform</span><span>Prometheus</span></div>
+          <div class="stack meta"><span>Next.js</span><span>TypeScript</span><span>PyTorch</span><span>ONNX Runtime</span><span>Docker</span><span>Kubernetes</span></div>
           <div class="links meta"><a href="https://fin-alysis.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Fin-alysis live">Live <svg class="ico"><use href="#i-out"/></svg></a><a href="https://github.com/raunakdey-07/fin-alysis" target="_blank" rel="noopener noreferrer" aria-label="Fin-alysis source">Source <svg class="ico"><use href="#i-out"/></svg></a></div>
         </div>
       </article>
@@ -157,11 +167,27 @@
         <div class="body">
           <p class="meta when">Feb – Oct 2026</p>
           <h3>CV-Embed</h3>
-          <p class="prose">Resume builder other sites can embed through a 20&nbsp;kB SDK, covered by 83 end-to-end tests across desktop Chromium, mobile Chromium and Firefox.</p>
+          <p class="prose">Lets a job board or college portal offer a resume builder on its own page, instead of sending people to another site. A 20&nbsp;kB SDK adds the live editor and hands the finished resume back as data. Covered by 83 end-to-end tests across desktop Chromium, mobile Chromium and Firefox.</p>
         </div>
         <div class="aside">
           <div class="stack meta"><span>React</span><span>TypeScript</span><span>Vite</span><span>Playwright</span><span>Zod</span></div>
           <div class="links meta"><a href="https://cv-embed.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="CV-Embed live">Live <svg class="ico"><use href="#i-out"/></svg></a><a href="https://github.com/raunakdey-07/cv-embed" target="_blank" rel="noopener noreferrer" aria-label="CV-Embed source">Source <svg class="ico"><use href="#i-out"/></svg></a></div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="experience" aria-labelledby="h-exp">
+    <h2 class="label meta" id="h-exp"><svg class="ico"><use href="#i-chart"/></svg>Experience</h2>
+    <div class="entries">
+      <article class="e">
+        <div class="body">
+          <p class="meta when">Apr 2024 – Jun 2025</p>
+          <h3>WorldQuant <span class="meta">Research Consultant</span></h3>
+          <p class="prose">38 alphas in total from 5,720+ simulations on US and Chinese equities, each clearing a Sharpe of at least 1.2 at low turnover. The best held an in-sample Sharpe above 5 through 2017–22 at about 12% turnover. Combined alpha performance 0.82, Power Pool 1.12, and Gold level in the WorldQuant Challenge.</p>
+        </div>
+        <div class="aside">
+          <div class="links meta"><a href="assets/achievements/worldquant-gold.webp" target="_blank" rel="noopener noreferrer" aria-label="WorldQuant certificate"><svg class="ico"><use href="#i-badge"/></svg>Certificate</a></div>
         </div>
       </article>
     </div>
@@ -173,15 +199,16 @@
       <article class="e">
         <div class="body">
           <p class="meta when">Aug 2025 – now</p>
-          <h3>Kaggle <span class="meta">20+ competitions</span></h3>
+          <h3>Kaggle <span class="meta">23 solo entries</span></h3>
           <div class="medals">
             <span class="tallies" aria-hidden="true"><span class="tally"><i class="m g"></i><i class="m g"></i><i class="m g"></i></span><span class="tally"><i class="m s"></i><i class="m s"></i><i class="m s"></i><i class="m s"></i><i class="m s"></i><i class="m s"></i><i class="m s"></i><i class="m s"></i><i class="m s"></i></span><span class="tally"><i class="m b"></i><i class="m b"></i><i class="m b"></i><i class="m b"></i><i class="m b"></i><i class="m b"></i><i class="m b"></i><i class="m b"></i></span></span>
-            <span class="meta">3 gold, 9 silver, 8 bronze</span>
+            <span class="meta">3 gold, 9 silver, 8 bronze notebook medals</span>
           </div>
           <div class="ranks">
-          <div class="rank"><p class="prose">Notebooks Master</p><span class="bar" style="--p:.12%"></span><p class="meta">Top 0.1%<span>75 of 60,358</span></p></div>
-          <div class="rank"><p class="prose">BirdCLEF+ 2026</p><span class="bar" style="--p:19.4%"></span><p class="meta">Top 19%<span>795 of 4,094</span></p></div>
-          <div class="rank"><p class="prose">Biohub cell tracking</p><span class="bar" style="--p:19.9%"></span><p class="meta">Top 20%<span>784 of 3,947</span></p></div>
+          <div class="rank"><p class="prose"><b>Notebooks Master</b> <span class="meta">best rank</span></p><span class="bar" style="--p:.12%"></span><p class="meta">Top 0.1%<span>75 of 60,358</span></p></div>
+          <div class="rank"><p class="prose"><b>BirdCLEF+ 2026</b></p><span class="bar" style="--p:19.4%"></span><p class="meta">Top 20%<span>795 of 4,094</span></p><p class="prose note">Name 234 wildlife species from field recordings, inside 90 minutes on a CPU. A ProtoSSM sequence model on Google Perch embeddings, blended by rank with pretrained sound-event detectors.</p></div>
+          <div class="rank"><p class="prose"><b>Biohub cell tracking</b></p><span class="bar" style="--p:19.9%"></span><p class="meta">Top 20%<span>784 of 3,947</span></p><p class="prose note">Find cells in 3D microscope videos of zebrafish embryos and follow them as they move and divide. 3D U-Net detection, transformer link scoring and integer programming.</p></div>
+          <div class="rank"><p class="prose"><b>F1 pit stops <span class="meta">Playground</span></b></p><span class="bar" style="--p:9.1%"></span><p class="meta">Top 10%<span>275 of 3,022</span></p><p class="prose note">Predict whether a driver pits on the next lap. A blend of public CatBoost and neural-network submissions by probability, rank and disagreement.</p></div>
           </div>
         </div>
         <div class="aside">
@@ -191,29 +218,13 @@
       </article>
       <article class="e">
         <div class="body">
-          <p class="meta when">Mar 2026 – now</p>
+          <p class="meta when">Mar – May 2026</p>
           <h3>Project Eris <span class="meta">Shipd.ai</span></h3>
           <div class="medals">
             <span class="tallies" aria-hidden="true"><span class="tally"><i class="m g"></i><i class="m g"></i></span><span class="tally"><i class="m b"></i><i class="m b"></i></span></span>
             <span class="meta">2 gold, 2 bronze</span>
           </div>
           <p class="prose">Applied machine learning challenges, scored on hidden test sets.</p>
-        </div>
-      </article>
-    </div>
-  </section>
-
-  <section id="quant" aria-labelledby="h-quant">
-    <h2 class="label meta" id="h-quant"><svg class="ico"><use href="#i-chart"/></svg>Quant</h2>
-    <div class="entries">
-      <article class="e">
-        <div class="body">
-          <p class="meta when">Apr 2024 – Jun 2025</p>
-          <h3>WorldQuant <span class="meta">Research Consultant</span></h3>
-          <p class="prose">38 alphas in total from 5,720+ simulations on US and Chinese equities, each clearing a Sharpe of at least 1.2 at low turnover. The best held an in-sample Sharpe above 5 through 2017–22 at about 12% turnover. Combined alpha performance 0.82, Power Pool 1.12, and Gold level in the WorldQuant Challenge.</p>
-        </div>
-        <div class="aside">
-          <div class="links meta"><a href="assets/achievements/worldquant-gold.webp" target="_blank" rel="noopener noreferrer" aria-label="WorldQuant certificate"><svg class="ico"><use href="#i-badge"/></svg>Certificate</a></div>
         </div>
       </article>
       <article class="e">
@@ -230,7 +241,7 @@
         <div class="body">
           <p class="meta when">Sep 2026 – now</p>
           <h3>AlphaNova signal forecasting</h3>
-          <p class="prose">Biweekly cross-sectional forecasting, scored live on Sharpe, IC and novelty. Best Season&nbsp;1 rank:&nbsp;141.</p>
+          <p class="prose">Biweekly cross-sectional forecasting, scored live on Sharpe, IC and novelty.</p>
         </div>
       </article>
     </div>
@@ -240,8 +251,12 @@
     <h2 class="label meta" id="h-more"><svg class="ico"><use href="#i-badge"/></svg>Also</h2>
     <div class="entries">
       <div class="e">
-        <div class="body"><p class="meta when">Certified</p><p class="prose">Oracle Cloud Infrastructure Foundations Associate · OCI AI Foundations Associate</p></div>
-        <div class="aside"><div class="links meta"><a href="https://catalog-education.oracle.com/pls/certview/sharebadge?id=B9D352B1CB54FBCA020A33F1114C713745FDDD8EA8447AC9478BCFE466BD56CE" target="_blank" rel="noopener noreferrer"><svg class="ico"><use href="#i-badge"/></svg>Foundations</a><a href="https://catalog-education.oracle.com/pls/certview/sharebadge?id=78A74140E2A54FE45EEF525146E626B6CF84D3D8D3C6667D269D33D7F0141AF6" target="_blank" rel="noopener noreferrer"><svg class="ico"><use href="#i-badge"/></svg>AI Foundations</a></div></div>
+        <div class="body"><p class="meta when">September 2026</p><p class="prose">Oracle Cloud Infrastructure Certified AI Foundations Associate</p></div>
+        <div class="aside"><div class="links meta"><a href="https://catalog-education.oracle.com/pls/certview/sharebadge?id=78A74140E2A54FE45EEF525146E626B6CF84D3D8D3C6667D269D33D7F0141AF6" target="_blank" rel="noopener noreferrer" aria-label="Oracle Cloud Infrastructure Certified AI Foundations Associate certificate"><svg class="ico"><use href="#i-badge"/></svg>Certificate</a></div></div>
+      </div>
+      <div class="e">
+        <div class="body"><p class="meta when">September 2026</p><p class="prose">Oracle Cloud Infrastructure Certified Foundations Associate</p></div>
+        <div class="aside"><div class="links meta"><a href="https://catalog-education.oracle.com/pls/certview/sharebadge?id=B9D352B1CB54FBCA020A33F1114C713745FDDD8EA8447AC9478BCFE466BD56CE" target="_blank" rel="noopener noreferrer" aria-label="Oracle Cloud Infrastructure Certified Foundations Associate certificate"><svg class="ico"><use href="#i-badge"/></svg>Certificate</a></div></div>
       </div>
       <div class="e">
         <div class="body"><p class="meta when">January 2025</p><p class="prose">Event Head, Model United Nations, Margazhi</p></div>

@@ -63,7 +63,7 @@ for (const [, dots, words] of html.matchAll(/<div class="medals">([\s\S]*?)<span
   const drawn = [["gold", "g"], ["silver", "s"], ["bronze", "b"]]
     .map(([name, c]) => [name, dots.split(`class="m ${c}"`).length - 1]).filter(([, n]) => n)
     .map(([name, n]) => `${n} ${name}`).join(", ");
-  check(`medal dots match "${words}"`, drawn === words, drawn);
+  check(`medal dots match "${words}"`, drawn === words.replace(/ notebook medals$/, ""), drawn);
 }
 
 // Local files
