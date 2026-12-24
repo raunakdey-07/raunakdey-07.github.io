@@ -151,9 +151,10 @@
         <div class="body">
           <p class="meta when">May 2025 – now</p>
           <h3>Fin-alysis</h3>
-          <p class="prose">A P/E of 30 says little until you know what is normal for that kind of business. Fin-alysis reads any of 2,600+ NSE-listed companies against its own sector and shows the points behind every score, never a buy or sell call. A 23&nbsp;MB language model, fine-tuned from MiniLM, reads the tone of the news on the site’s own server. Five outside contributors have had code merged.</p>
+          <p class="prose">A P/E of 30 says little until you know what is normal for that kind of business. Fin-alysis reads any of 2,600+ NSE-listed companies against its own sector and shows the points behind every score, never a buy or sell call. Five outside contributors have had code merged.</p>
+          <p class="prose">It also reads whether a headline is good or bad news for each company named in it, since “ITC gains as Godfrey Phillips falls” is both. The model is all-MiniLM-L6-v2, fine-tuned on <a href="https://github.com/pyRis/SEntFiN" target="_blank" rel="noopener noreferrer">SEntFiN&nbsp;1.0</a>: 10,753 Indian financial headlines that people labelled company by company. About 500 invented headlines cover what that set hardly has, such as drug-regulator letters. Stored with 8-bit weights, it is 23&nbsp;MB and runs on the site’s own server.</p>
           <div class="ranks">
-          <p class="meta">Tone read correctly, 2,450 headlines labelled by people</p>
+          <p class="meta">Tone read correctly, 2,450 headlines about companies kept out of training</p>
           <div class="rank"><p class="prose">Word list it replaced</p><span class="bar" style="--p:42%"></span><p class="meta">58%<span>macro F1 0.57</span></p></div>
           <div class="rank"><p class="prose"><b>Fine-tuned model</b></p><span class="bar" style="--p:18%"></span><p class="meta">82%<span>macro F1 0.82</span></p></div>
           </div>
