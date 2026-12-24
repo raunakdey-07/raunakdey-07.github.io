@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Raunak Dey | ML, Data Science and AI Engineering Portfolio</title>
-  <meta name="description" content="Raunak Dey builds Verilore, a memory engine for AI that cites its sources, and Fin-alysis, a stock research site with a fine-tuned language model. Kaggle Notebooks Master. Open to ML, data science and AI engineering roles.">
+  <meta name="description" content="Raunak Dey builds Verilore, a memory for AI that keeps outdated facts out, and Fin-alysis, a stock research site with a fine-tuned language model. Kaggle Notebooks Master. Open to ML, data science and AI engineering internships.">
   <meta name="author" content="Raunak Dey">
   <meta name="robots" content="index, follow">
   <meta name="google-site-verification" content="LJ-tpQGY-3I2OzFJNjLlKrk1Z7D3GqpGALhf3PMjdlI">
@@ -16,7 +16,7 @@
   <meta property="og:site_name" content="Raunak Dey">
   <meta property="og:url" content="https://raunak-dey.vercel.app/">
   <meta property="og:title" content="Raunak Dey">
-  <meta property="og:description" content="Builds Verilore, a memory engine for AI that cites its sources. Kaggle Notebooks Master. Open to ML, data science and AI engineering roles.">
+  <meta property="og:description" content="Builds Verilore, a memory for AI that keeps outdated facts out, and Fin-alysis, a stock research site with its own language model. Open to ML, data science and AI engineering internships.">
   <meta property="og:image" content="https://raunak-dey.vercel.app/assets/og-card.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -84,7 +84,7 @@
 
 <main class="wrap" id="content">
   <header class="mast">
-    <div class="meta">BS, Data Science<br>IIT Madras, 2027<br>BSc in January 2027<span class="open">Open to ML,<br class="wide"> Data Science and<br class="wide"> AI engineering roles</span></div>
+    <div class="meta">BS, Data Science<br>IIT Madras, 2027<br>BSc in January 2027<span class="open">Open to ML,<br class="wide"> Data Science and<br class="wide"> AI engineering internships</span></div>
     <div class="pair">
       <div class="body">
         <h1>Raunak Dey</h1>
@@ -99,6 +99,55 @@
       </nav>
     </div>
   </header>
+
+  <section id="building" aria-labelledby="h-build">
+    <h2 class="label meta" id="h-build"><svg class="ico"><use href="#i-build"/></svg>Building</h2>
+    <div class="entries">
+      <article class="e">
+        <div class="body">
+          <p class="meta when">Aug 2026 – now</p>
+          <h3>Verilore <span class="meta"><svg class="ico"><use href="#i-tag"/></svg><span data-pypi="verilore">v0.12.4</span> · PyPI</span></h3>
+          <p class="prose">Ordinary RAG fetches whatever text looks most similar, so last year’s policy or an unapproved draft can reach the model beside the current one. Verilore tracks which version is in force, hands over only the approved lines, and names the document behind each. Then it checks what the model wrote against them, and says so when nothing is on record.</p>
+          <div class="ranks">
+          <p class="meta">Current answer ranked first, 33 questions on changing documents, my own test</p>
+          <div class="rank"><p class="prose">Ordinary RAG</p><span class="bar" style="--p:69.7%"></span><p class="meta">30%<span>97% old text</span></p></div>
+          <div class="rank"><p class="prose"><b>Verilore</b></p><span class="bar" style="--p:6.1%"></span><p class="meta">94%<span>0% old text</span></p></div>
+          </div>
+        </div>
+        <div class="aside">
+          <div class="stack meta"><span>Python</span><span>PostgreSQL</span><span>pgvector</span><span>ONNX Runtime</span><span>FastAPI</span><span>MCP</span></div>
+          <div class="links meta"><a href="assets/verilore-demo.mp4" target="_blank" rel="noopener noreferrer" aria-label="Watch the Verilore demo, 80 seconds">Demo <svg class="ico"><use href="#i-out"/></svg></a><a href="https://verilore.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Verilore website">Website <svg class="ico"><use href="#i-out"/></svg></a><a href="https://github.com/raunakdey-07/verilore" target="_blank" rel="noopener noreferrer" aria-label="Verilore source">Source <svg class="ico"><use href="#i-out"/></svg></a></div>
+        </div>
+      </article>
+      <article class="e">
+        <div class="body">
+          <p class="meta when">May 2025 – now</p>
+          <h3>Fin-alysis</h3>
+          <p class="prose">A P/E of 30 says little until you know what is normal for that kind of business. Fin-alysis scores 2,600+ NSE companies against their own sectors and shows its working, never a buy or sell call. Its 23&nbsp;MB news-tone model is <span style="white-space:nowrap">all-MiniLM-L6-v2</span>, fine-tuned on <a href="https://github.com/pyRis/SEntFiN" target="_blank" rel="noopener noreferrer">SEntFiN&nbsp;1.0</a> (10,753 Indian financial headlines that people labelled company by company) and about 500 invented for news it hardly covers. Five outside contributors have had code merged.</p>
+          <div class="ranks">
+          <p class="meta">Tone read correctly, 2,450 headlines about companies kept out of training</p>
+          <div class="rank"><p class="prose">Word list it replaced</p><span class="bar" style="--p:42%"></span><p class="meta">58%<span>macro F1 0.57</span></p></div>
+          <div class="rank"><p class="prose"><b>Fine-tuned model</b></p><span class="bar" style="--p:18%"></span><p class="meta">82%<span>macro F1 0.82</span></p></div>
+          </div>
+        </div>
+        <div class="aside">
+          <div class="stack meta"><span>Next.js</span><span>TypeScript</span><span>PyTorch</span><span>ONNX Runtime</span><span>Docker</span><span>Kubernetes</span></div>
+          <div class="links meta"><a href="https://fin-alysis.vercel.app/?symbol=ITC" target="_blank" rel="noopener noreferrer" aria-label="Fin-alysis live">Live <svg class="ico"><use href="#i-out"/></svg></a><a href="https://github.com/raunakdey-07/fin-alysis" target="_blank" rel="noopener noreferrer" aria-label="Fin-alysis source">Source <svg class="ico"><use href="#i-out"/></svg></a></div>
+        </div>
+      </article>
+      <article class="e">
+        <div class="body">
+          <p class="meta when">Feb 2026 – now</p>
+          <h3>CV-Embed</h3>
+          <p class="prose">Lets a job board or college portal offer a resume builder on its own page, instead of sending people to another site. A 20&nbsp;kB SDK adds the live editor and hands the finished resume back as data. Covered by 83 end-to-end tests across desktop Chromium, mobile Chromium and Firefox.</p>
+        </div>
+        <div class="aside">
+          <div class="stack meta"><span>React</span><span>TypeScript</span><span>Vite</span><span>Playwright</span><span>Zod</span></div>
+          <div class="links meta"><a href="https://cv-embed.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="CV-Embed live">Live <svg class="ico"><use href="#i-out"/></svg></a><a href="https://github.com/raunakdey-07/cv-embed" target="_blank" rel="noopener noreferrer" aria-label="CV-Embed source">Source <svg class="ico"><use href="#i-out"/></svg></a></div>
+        </div>
+      </article>
+    </div>
+  </section>
 
   <section id="activity" aria-labelledby="h-act">
     <div class="side">
@@ -125,55 +174,6 @@
       <div class="legend"><span>GitHub <span class="sw"><i class="key" style="background:color-mix(in srgb,var(--gh) 30%,var(--cell))"></i><i class="key" style="background:color-mix(in srgb,var(--gh) 52%,var(--cell))"></i><i class="key" style="background:color-mix(in srgb,var(--gh) 76%,var(--cell))"></i><i class="key" style="background:color-mix(in srgb,var(--gh) 100%,var(--cell))"></i></span></span><span>Kaggle <span class="sw"><i class="dot" style="--d:4px"></i><i class="dot" style="--d:6px"></i><i class="dot" style="--d:8px"></i><i class="dot" style="--d:9px"></i></span></span><span>less → more</span></div>
       <span id="readout" aria-live="polite">Pick a day</span>
     </div>
-    </div>
-  </section>
-
-  <section id="building" aria-labelledby="h-build">
-    <h2 class="label meta" id="h-build"><svg class="ico"><use href="#i-build"/></svg>Building</h2>
-    <div class="entries">
-      <article class="e">
-        <div class="body">
-          <p class="meta when">Aug 2026 – now</p>
-          <h3>Verilore <span class="meta"><svg class="ico"><use href="#i-tag"/></svg><span data-pypi="verilore">v0.12.4</span> · PyPI</span></h3>
-          <p class="prose">Ordinary RAG fetches whatever text looks most similar, so last year’s policy or an unapproved draft can reach the model beside the current one. Verilore tracks which version is in force, hands over only the approved lines, and names the document behind each. Then it checks what the model wrote against them, and says so when nothing is on record.</p>
-          <div class="ranks">
-          <p class="meta">Current answer ranked first, 33 questions on changing documents, my own test</p>
-          <div class="rank"><p class="prose">Ordinary RAG</p><span class="bar" style="--p:69.7%"></span><p class="meta">30%<span>97% old text</span></p></div>
-          <div class="rank"><p class="prose"><b>Verilore</b></p><span class="bar" style="--p:6.1%"></span><p class="meta">94%<span>0% old text</span></p></div>
-          </div>
-        </div>
-        <div class="aside">
-          <div class="stack meta"><span>Python</span><span>PostgreSQL</span><span>pgvector</span><span>ONNX Runtime</span><span>FastAPI</span><span>MCP</span></div>
-          <div class="links meta"><a href="https://verilore.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Verilore website">Website <svg class="ico"><use href="#i-out"/></svg></a><a href="https://github.com/raunakdey-07/verilore" target="_blank" rel="noopener noreferrer" aria-label="Verilore source">Source <svg class="ico"><use href="#i-out"/></svg></a></div>
-        </div>
-      </article>
-      <article class="e">
-        <div class="body">
-          <p class="meta when">May 2025 – now</p>
-          <h3>Fin-alysis</h3>
-          <p class="prose">A P/E of 30 says little until you know what is normal for that kind of business. Fin-alysis scores 2,600+ NSE companies against their own sectors and shows its working, never a buy or sell call. Its 23&nbsp;MB news-tone model is <span style="white-space:nowrap">all-MiniLM-L6-v2</span>, fine-tuned on <a href="https://github.com/pyRis/SEntFiN" target="_blank" rel="noopener noreferrer">SEntFiN&nbsp;1.0</a> (10,753 Indian financial headlines that people labelled company by company) and about 500 invented for news it hardly covers. Five outside contributors have had code merged.</p>
-          <div class="ranks">
-          <p class="meta">Tone read correctly, 2,450 headlines about companies kept out of training</p>
-          <div class="rank"><p class="prose">Word list it replaced</p><span class="bar" style="--p:42%"></span><p class="meta">58%<span>macro F1 0.57</span></p></div>
-          <div class="rank"><p class="prose"><b>Fine-tuned model</b></p><span class="bar" style="--p:18%"></span><p class="meta">82%<span>macro F1 0.82</span></p></div>
-          </div>
-        </div>
-        <div class="aside">
-          <div class="stack meta"><span>Next.js</span><span>TypeScript</span><span>PyTorch</span><span>ONNX Runtime</span><span>Docker</span><span>Kubernetes</span></div>
-          <div class="links meta"><a href="https://fin-alysis.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Fin-alysis live">Live <svg class="ico"><use href="#i-out"/></svg></a><a href="https://github.com/raunakdey-07/fin-alysis" target="_blank" rel="noopener noreferrer" aria-label="Fin-alysis source">Source <svg class="ico"><use href="#i-out"/></svg></a></div>
-        </div>
-      </article>
-      <article class="e">
-        <div class="body">
-          <p class="meta when">Feb – Oct 2026</p>
-          <h3>CV-Embed</h3>
-          <p class="prose">Lets a job board or college portal offer a resume builder on its own page, instead of sending people to another site. A 20&nbsp;kB SDK adds the live editor and hands the finished resume back as data. Covered by 83 end-to-end tests across desktop Chromium, mobile Chromium and Firefox.</p>
-        </div>
-        <div class="aside">
-          <div class="stack meta"><span>React</span><span>TypeScript</span><span>Vite</span><span>Playwright</span><span>Zod</span></div>
-          <div class="links meta"><a href="https://cv-embed.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="CV-Embed live">Live <svg class="ico"><use href="#i-out"/></svg></a><a href="https://github.com/raunakdey-07/cv-embed" target="_blank" rel="noopener noreferrer" aria-label="CV-Embed source">Source <svg class="ico"><use href="#i-out"/></svg></a></div>
-        </div>
-      </article>
     </div>
   </section>
 
